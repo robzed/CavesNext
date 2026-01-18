@@ -1652,3 +1652,12 @@ create nbuff nbuff-size 1+ allot
 
 \ test ++
 
+: run
+    setup_env
+
+    caves_main
+
+    depth if ." ============ WARNING Stack not empty =========" cr .s then
+    close_down
+;
+

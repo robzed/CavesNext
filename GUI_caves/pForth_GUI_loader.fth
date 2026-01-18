@@ -961,14 +961,6 @@ CREATE clipRect SDL_Rect ALLOT
 : setup_env setup_SDL ;
 include caves130_GUI.fth
 
-: run
-    setup_env
-
-    caves_main
-
-    depth if ." ============ WARNING Stack not empty =========" cr .s then
-    close_down
-;
 
 \ run
 
