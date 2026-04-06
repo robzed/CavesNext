@@ -282,33 +282,33 @@ create c_filename_store MAX_FILENAME_LEN allot
     S\" Graphics/top_line.png"         top_line       _load_graphic
     S\" Graphics/close_bot_left.png"   close_bot_left _load_graphic
 
-    S\" Graphics/empty_room.png"       empty_room     _load_graphic
+    S\" Graphics/replace/empty_room.png"       empty_room     _load_graphic
 
-    S\" Graphics/kobold1.png"          load_monster
-    S\" Graphics/light_bulb.png"       load_monster
-    S\" Graphics/giant_fly.png"        load_monster
-    S\" Graphics/slime.png"            load_monster
-    S\" Graphics/super_rat.png"        load_monster
-    S\" Graphics/skeleton.png"         load_monster
-    S\" Graphics/vampire.png"          load_monster
-    S\" Graphics/purple_worm.png"      load_monster
-    S\" Graphics/demon.png"            load_monster
-    S\" Graphics/dragon.png"           load_monster
-    S\" Graphics/orc.png"              load_monster
-    S\" Graphics/bear.png"             load_monster
-    S\" Graphics/gargoyle.png"         load_monster
-    S\" Graphics/elf.png"              load_monster
-    S\" Graphics/giant_scorpion.png"   load_monster
-    S\" Graphics/troll.png"            load_monster
-    S\" Graphics/giant_snake.png"      load_monster
-    S\" Graphics/wolf.png"             load_monster
-    S\" Graphics/kobold1.png"          load_monster
-    S\" Graphics/kobold1.png"          load_monster
-    S\" Graphics/kobold1.png"          load_monster
-    S\" Graphics/kobold1.png"          load_monster
-    S\" Graphics/kobold1.png"          load_monster
-    S\" Graphics/kobold1.png"          load_monster
-    S\" Graphics/kobold1.png"          load_monster
+    S\" Graphics/replace/kobold1.png"          load_monster
+    S\" Graphics/replace/light_bulb.png"       load_monster
+    S\" Graphics/replace/giant_fly.png"        load_monster
+    S\" Graphics/replace/slime.png"            load_monster
+    S\" Graphics/replace/super_rat.png"        load_monster
+    S\" Graphics/replace/skeleton.png"         load_monster
+    S\" Graphics/replace/vampire.png"          load_monster
+    S\" Graphics/replace/purple_worm.png"      load_monster
+    S\" Graphics/replace/demon.png"            load_monster
+    S\" Graphics/replace/dragon.png"           load_monster
+    S\" Graphics/replace/orc.png"              load_monster
+    S\" Graphics/replace/bear.png"             load_monster
+    S\" Graphics/replace/gargoyle.png"         load_monster
+    S\" Graphics/replace/elf.png"              load_monster
+    S\" Graphics/replace/giant_scorpion.png"   load_monster
+    S\" Graphics/replace/troll.png"            load_monster
+    S\" Graphics/replace/giant_snake.png"      load_monster
+    S\" Graphics/replace/wolf.png"             load_monster
+    S\" Graphics/replace/kobold1.png"          load_monster
+    S\" Graphics/replace/kobold1.png"          load_monster
+    S\" Graphics/replace/kobold1.png"          load_monster
+    S\" Graphics/replace/kobold1.png"          load_monster
+    S\" Graphics/replace/kobold1.png"          load_monster
+    S\" Graphics/replace/kobold1.png"          load_monster
+    S\" Graphics/replace/kobold1.png"          load_monster
 
     number_of_graphics 0 ?do
         I gr_array 0= if ." Error loading graphics " I . cr bye then
