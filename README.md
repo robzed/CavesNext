@@ -1,8 +1,8 @@
 # CavesNext
 
-Copyright 1990-2024 Rob Probin
+Copyright 1990-2026 Rob Probin
 
-"CavesNext" or "Caves of Chaos" or simply "Caves"
+"CavesNext" or "Caves of Chaos" or "Rob Probin's Caves of Chaos" or simply "Caves"
 
 ## About the game
 
@@ -10,12 +10,11 @@ Caves is a simple-but-challenging version of an old-style fantasy role-playing g
 
 It's set in a fantasy realm with evil monsters and magic. You must fight your way out and defeat your foes before leaving. The monsters all just want to attack you. Like old style RPGs computer games that don't have much role-playing, Caves is mostly fighting, magic and levelling-up your character.
 
-The game is played in a dungeon on a 10 by 10 grid (a bit like an expanded chess board), where the objective is to kill all monsters to escape. It sounds like you could never get lost 
-which is true in theory but don't assume that the way it will work out!
+The game is played in a dungeon on a 10 by 10 grid (a bit like an expanded chess board), where the objective is to kill all monsters to escape. It sounds like you could never get lost which is true in theory but don't assume that the way it will work out!
 
 Although there is some chance (randomness) involved in fighting - overall it's largely a strategy game and you can win fights reliably if you are strategic and don't just run about without a plan. Of course you must figure out what your plan should be by playing the game a few times first!
 
-My advice for all players has always been is to make a phyiscal map. In my experience it's unlikely you will win without this. 
+My advice for all players has always been is to make a physical map. In my experience it's unlikely you will win without this. 
 
 NOTE: there are hints below that are minor spoilers.
 
@@ -27,13 +26,12 @@ You must make a map, and plan which monsters you fight first. The game is on a 1
 
 Somewhat minor spoilers - don't read this section for full experience!
 
-* Play the gmae a few times to get a feel of it. 
+* Play the game a few times to get a feel of it. 
 * You need to figure out when not to fight a creature that's too strong for you at the moment.
-* Even though it's on a 10 by 10 grid you still discover where monsters are and what they can do. Some monsters have spells (effectively like abilities) and those are logical for the type of creature, at least if you've played fantasy games made popular with D&D (table top or computer) or read fantasy books. Then they shouldn't be too suprising - but it's still a learning experience. 
+* Even though it's on a 10 by 10 grid you still discover where monsters are and what they can do. Some monsters have spells (effectively like abilities) and those are logical for the type of creature, at least if you've played fantasy games made popular with D&D (table top or computer) or read fantasy books. After this the monsters shouldn't be too suprising - but it's still a learning experience. 
 * Make a map - work out which are easier monsters and tackle those first.
-* Don't fight monsters that have a lot more HP than you -  monsters that 
-have more hit points are hard to defeat.
-* Don't hoard gold - the only point is to heal hit points!
+* Don't fight monsters that have a lot more HP than you -  monsters that have more hit points are hard to defeat.
+* Don't hoard gold - the only point of gold is to heal hit points!
 * You always run away to the last safe position you were at in the dungeon.
 * If you are trying win the game you will need to use spells strategically, i.e. don't waste all of them too early. 
 
@@ -63,7 +61,7 @@ This version is ported to Forth because I wanted to run it on the hobbist/kickst
 
 Ignoring Z80 assembler (which I've done plenty of) the choices seemed to be Sinclair BASIC (potentially the Next enhanced version of it), or Forth. Specfically there is a pretty good Forth called vForth by Matteo Vitturi which I've played with. 
 
-Since this is for fun, and I've always wanted to write Forth on the Sinclair Spectrum, vForth seems a good option. Also I've already written this game in BASIC ... although I really don't know if I have a 3.5" floppy copy of the BASIC source.
+Since this project is for fun, and I've always wanted to write Forth on the Sinclair Spectrum, vForth seems a good option. Also I've already written this game in BASIC ... although I really don't know if I have a 3.5" floppy copy of the BASIC source.
 
 The code is still terrible in many ways - but perhaps it has got better slightly - although reintroducing global variables for the 8-bit version hurt a bit :-)
 
@@ -71,7 +69,7 @@ The code is still terrible in many ways - but perhaps it has got better slightly
 
 ## Working with the Forth version
 
-Some of the Forth version was tested in gForth. Although this isn't compatible with vForth (or vs. versa) it's not hard to get it to run.
+Some of the Forth version was tested in gForth. Although this isn't compatible with vForth (or vs. versa), it's not hard to get it to run. Then I used pForth with a SDL wrapper to get the graphics working before moving to the Spectrum Next. 
 
 It was incrementally, interactively, tested as is the way with Forth. 
 
