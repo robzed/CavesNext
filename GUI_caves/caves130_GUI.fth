@@ -291,7 +291,7 @@ create map width_x height_y * sizeof_MapRec * allot
                              wait_cr if exit then
 \               11111111112222222222333
 \      12345678901234567890123456789012
-    ~" Copyright 1990-2025 Rob Probin" wait_cr if exit then
+    ~" Copyright 1990-2026 Rob Probin" wait_cr if exit then
     S" (The road goes on forever....)" right_adjust wait_cr if exit then
                                     wait_cr if exit then
     ~" CONTACT: rob http://??????" wait_cr if exit then
@@ -301,6 +301,15 @@ create map width_x height_y * sizeof_MapRec * allot
     ~" Written and design by"  wait_cr if exit then
                                wait_cr if exit then
     ~"     Rob Probin"         wait_cr if exit then
+    wait_cr if exit then
+    wait_cr if exit then
+                               wait_cr if exit then
+
+\               11111111112222222222333
+\      12345678901234567890123456789012
+    ~"    Graphics by"  wait_cr if exit then
+                               wait_cr if exit then
+    ~"   Claire Probin"        wait_cr if exit then
     wait_cr if exit then
     wait_cr if exit then
 
