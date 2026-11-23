@@ -1,4 +1,4 @@
-\ gForth loader
+\ pForth loader
 \ Copright (c) 2024 Rob Probin
 \ Written 20 December 2024 by Rob Probin
 \ GPLv3 license
@@ -6,7 +6,8 @@
 \ Requires SDL libraries SDL2, SDL_image, SDL_mixer, and SDL_ttf
 \ and https://github.com/ProgrammingRainbow/Beginners-Guide-to-SDL2-in-Gforth
 \ Put the SDL folder inside this folder under the name SDL2. 
-\ SDL2 bindings for Gforht are kindly Zlib licenses - so no worries.
+\ SDL2 bindings for Gforth are kindly Zlib licenses - so no worries.
+\ Converted to pForth - see https://github.com/robzed/pforth_SDL
 
 ANEW TASK-FORTH_GUI_LOADER.FTH
 decimal
