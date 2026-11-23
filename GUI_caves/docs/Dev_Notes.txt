@@ -1,0 +1,125 @@
+
+Where I got stuff from
+======================
+
+Fonts from https://damieng.com/typography/zx-origins/
+
+
+Debugging
+=========
+
+You might erroneously follow the following dev cycle for games using SDL under pForth:
+
+* Writing some code
+* Starting pForth, maybe with a a larger dictionary
+* running the program
+
+However, what typically happens is that it crashes, then you have to find out where.
+
+This is a bad idea - and will leads to a very slow development cycle. 
+
+This can work with languages with more type checking and parameter number 
+checking - even C (although in C you will need to use a debugger more often) but
+it's not productive with Forth. 
+
+You want to ensure an interactive incremental development method. 
+
+You also want to make sure that critical errors are detected. On modern machines
+you can add checks with bad parameter without any noticible performance impact. even
+on old games like caves performnance of checks is generally acceptable - and if it is
+can be removed after debugging.
+
+Typical Classes of Errors
+=========================
+* Code doesn't do what you expect (wrong printing, bad sounds, etc. )
+* parameter stack underflows.
+* parameter stack overflows (especially in loops).
+* Bad addresses passed into SDL - causing a crash or weird effects.
+* Not fetching the data from an SDL data structure, just fetching the address.
+
+
+Let's consider the Forth approach
+=================================
+* You must *test* low-level words and build up to higher-level words - although you can design top down with stubs.
+* You want to do it incrementally - so you know each word is robust and stable.
+* You must ensure that the pieces you are testing work.
+* You should consider automated test cases (using T{ ,etc.) to ensure that low level changes don't break things.
+* You should have interactive session that is stable even after bugs.
+
+How to deal with SDL Context with interactivity
+===============================================
+
+Have a definition like:
+```
+: ++ do_SDL_core ;
+``
+
+Where `do_SDL_core` does SDL_RenderPresent and services the event loop at least, and 
+maybe also renders the current graphics as well. This allows you to type `++` from
+the command line and see what has happened.
+
+Including maybe should run a test word that sets up SDL and clears the screen and
+does a do_SDL_core to show the screen.
+
+Setup as much SDL game context as you can - so effectively the games engine is
+working and displaying stuff.
+
+Interactively try things.
+
+On some platforms - like MacOS - if you aren't calling the event loop then 
+MacOS thinks the program is hung and won't update it. 
+
+<<< ADD MORE HERE >>>
+
+Other tools in pForth
+=====================
+
+Build an interactive pForth session directly into your game for debugging.
+
+Get back to an interactive session using quit (or exit) at a specific word might 
+allow you to get back to an interactive session to try things. 
+
+Printing using ." and . various data during the runtime. However, on games with 
+SDL this easily gets out of hand.
+
+You can single step a word using `TRACE <word-name>`. Type `trace.help` for
+the commands in this model. 
+
+Put explicit `depth` checks into the code in the main loop. If it's less than 0
+or more than some number (say 20) then it's likely you've got a problem - although
+it doesn't tell you WHERE that happens, only that you have a problem. Creating word
+that does this depth check and also does a .s and unravel might be a good idea
+to help you localise where the problem happened.
+
+Use .s to show the parameter stack.
+
+Use unravel to show the calls to this word - how we got here. 
+
+
+Other Good ideas
+================
+
+You could build pForth with -fsanitize=address (on gcc/clang) - this will enable 
+AddressSanitizer, a fast memory error detector. Memory access instructions are instrumented to 
+detect out-of-bounds and use-after-free bugs. However, this basically tells you 
+have an error, and not where it is. If you use the above operations, then at least
+you will know which word is causing the problem. This is also free for development
+builds and gives you an idea things have gone wrong.
+
+Visual Studio also has a santize addres option. 
+
+There are several other sanitize options you should consider. 
+See https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html
+
+
+Other things that won't (typically) work
+========================================
+
+Using gdb or lldb to single step - these machine level debuggers are not great with
+pForth because you will be stepping the pForth interpreter - which is 
+basically a big switch statement in C. This is way too low level to help - unless
+you are debugging pForth C runtime changes. 
+
+Single stepping the C while debugging the Forth is very hard and very slow. This 
+should be your last resort. 
+
