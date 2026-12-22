@@ -66,9 +66,19 @@ NULL value default_font_tex
 NULL value current_font_tex
 NULL value base_font_surface
 
+: IMG_Load_safe ( cfilename -- sdl_surface )
+    dup IMG_Load dup 0= if
+        ." ERROR in IMG_Load" cr
+        ." Failed to load  " ctype cr 
+        bye
+    else
+        nip \ remove c-filename
+    then
+;
+
 : load-fonts ( -- )
     \ renderer S\" ZX_Maverick/ZX_Maverick.png\x00" drop IMG_LoadTexture to default_font_tex
-    S\" ZX_Maverick/ZX_Maverick.png\x00" drop  IMG_Load to base_font_surface
+    S\" ZX_Maverick/ZX_Maverick.png\x00" drop  IMG_Load_safe to base_font_surface
     renderer base_font_surface SDL_CreateTextureFromSurface to default_font_tex
 
     \ set the default font
@@ -254,15 +264,30 @@ SDL_PIXELFORMAT_ARGB8888 constant new_surface-format
 monster_gr num_mon_graphics + constant number_of_graphics
 
 number_of_graphics array gr_array
+\ Zero all graphics
+number_of_graphics 0 ?do 0 I gr_array ! loop
 
 255 constant MAX_FILENAME_LEN
 create c_filename_store MAX_FILENAME_LEN allot
 : filename>cstr ( addr len -- )  c_filename_store >cstr ;
 
+: .x base @ >r hex . r> base ! ;
+
+: IMG_LoadTexture_safe ( render c-filename -- graphic )
+    tuck IMG_LoadTexture dup 0= if
+        ." ERROR IMG_LoadTexture" cr
+        ." Failed to load  " ctype cr 
+        bye
+    else
+        \ dup .x
+        nip \ remove c-filename
+    then
+;
+
 : _load_graphic { filename length gr-offset -- }
     filename length filename>cstr
     \ ." Loading: " c_filename_store ctype cr key drop
-    renderer c_filename_store IMG_LoadTexture gr-offset gr_array !
+    renderer c_filename_store IMG_LoadTexture_safe gr-offset gr_array !
 ;
 
 0 value mon_gr_count
@@ -275,7 +300,7 @@ create c_filename_store MAX_FILENAME_LEN allot
     S\" Graphics/mmborder.png"         border_whole   _load_graphic
 
     S\" Graphics/open_left.png"        open_left      _load_graphic
-    S\" Graphics/open_left.png"        open_left      _load_graphic
+    S\" Graphics/open_left.png"        open_bot       _load_graphic
     S\" Graphics/open_bot_left.png"    open_bot_left  _load_graphic
 
     S\" Graphics/corner_dot.png"       corner_dot     _load_graphic
@@ -312,7 +337,7 @@ create c_filename_store MAX_FILENAME_LEN allot
     S\" Graphics/replace/kobold1.png"          load_monster
 
     number_of_graphics 0 ?do
-        I gr_array 0= if ." Error loading graphics " I . cr bye then
+        I gr_array @ 0= if ." Error loading graphics " I . cr bye then
     loop
 ;
 
