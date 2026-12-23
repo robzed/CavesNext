@@ -20,7 +20,7 @@ NOTE: there are hints below that are minor spoilers.
 
 ## Running the _original_ text version of the game
 
-See the `reference/` folder.
+See the [reference](reference) folder.
 
 There is a standard C version and a Lua version here.
 
