@@ -10,9 +10,9 @@ Caves is a simple-but-challenging version of an old-style fantasy role-playing g
 
 It's set in a fantasy realm with evil monsters and magic. You must fight your way out and defeat your foes before leaving. The monsters all just want to attack you. Like old style RPGs computer games that don't have much role-playing, Caves is mostly fighting, magic and levelling-up your character.
 
-The game is played in a dungeon on a 10 by 10 grid (a bit like an expanded chess board), where the objective is to kill all monsters to escape. It sounds like you could never get lost which is true in theory but don't assume that the way it will work out!
+The game is played in a dungeon on a 10 by 10 grid (a bit like an expanded chess board), where the objective is to kill all monsters to escape. It sounds like you could never get lost, which is true in theory, but don't assume that is the way it will work out!
 
-Although there is some chance (randomness) involved in fighting - overall it's largely a strategy game and you can win fights reliably if you are strategic and don't just run about without a plan. Of course you must figure out what your plan should be by playing the game a few times first!
+Although there is some chance (randomness) involved in the fighting, overall it's a game of strategic planning. You can win fights reliably if you are strategic and don't just run about without a plan. Of course you must figure out what your plan should be! You do this by playing the game a few times first!
 
 My advice for all players has always been is to make a physical map. In my experience it's unlikely you will win without this. 
 

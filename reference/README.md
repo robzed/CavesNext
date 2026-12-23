@@ -29,5 +29,6 @@ Exact instructions vary depending upon the machine - and obviously you need to r
 
 As far as I remember, this uses Lua 5.2, but seems to run in LuaJIT as well.
 
-  lua caves129.lua
+    lua caves129.lua
 
+Obviously you need to run this in a terminal/shell. 
